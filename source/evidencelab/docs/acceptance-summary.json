@@ -1,0 +1,206 @@
+{
+  "date": "2026-11-18",
+  "dependencies": {
+    "evidencelab": "0.1.0",
+    "langchain-core": "1.8.1",
+    "langgraph": "1.2.22",
+    "langgraph-checkpoint-sqlite": "3.1.3",
+    "pydantic": "2.14.3",
+    "rank-bm25": "0.2.2"
+  },
+  "families": [
+    {
+      "analysis_states": {
+        "analyzed": 25
+      },
+      "family": "carla-validation-20261108",
+      "outcomes": {
+        "succeeded": 16,
+        "timed_out": 9
+      },
+      "run_count": 25,
+      "source_unchanged": true
+    },
+    {
+      "analysis_states": {
+        "analyzed": 122,
+        "insufficient_evidence": 30
+      },
+      "family": "carla-terminal-20261109",
+      "outcomes": {
+        "failed": 38,
+        "succeeded": 108,
+        "timed_out": 6
+      },
+      "run_count": 152,
+      "source_unchanged": true
+    }
+  ],
+  "history_assertions": {
+    "checks": [
+      {
+        "actual": 25,
+        "expected": 25,
+        "name": "longitudinal all runs retained",
+        "passed": true
+      },
+      {
+        "actual": 152,
+        "expected": 152,
+        "name": "terminal all runs retained",
+        "passed": true
+      },
+      {
+        "actual": true,
+        "expected": true,
+        "name": "source unchanged",
+        "passed": true
+      },
+      {
+        "actual": 0,
+        "expected": 0,
+        "name": "no real model calls",
+        "passed": true
+      },
+      {
+        "actual": 59,
+        "expected": 59,
+        "name": "command i to response i+1 pairs",
+        "passed": true
+      },
+      {
+        "actual": 59,
+        "expected": 59,
+        "name": "all selected next speeds below .05",
+        "passed": true
+      },
+      {
+        "actual": true,
+        "expected": true,
+        "name": "request acceleration matches historical measurement",
+        "passed": true
+      },
+      {
+        "actual": true,
+        "expected": true,
+        "name": "response acceleration matches historical measurement",
+        "passed": true
+      },
+      {
+        "actual": 9,
+        "expected": 9,
+        "name": "formal brake matrix denominator",
+        "passed": true
+      },
+      {
+        "actual": {
+          "succeeded": 6,
+          "timed_out": 3
+        },
+        "expected": {
+          "succeeded": 6,
+          "timed_out": 3
+        },
+        "name": "formal brake matrix outcomes",
+        "passed": true
+      },
+      {
+        "actual": 1,
+        "expected": 1,
+        "name": "probe separate",
+        "passed": true
+      },
+      {
+        "actual": {
+          "failed": 15
+        },
+        "expected": {
+          "failed": 15
+        },
+        "name": "mpc-final failures retained",
+        "passed": true
+      },
+      {
+        "actual": "insufficient_evidence",
+        "expected": "insufficient_evidence",
+        "name": "mpc-final cannot recompute null numeric samples",
+        "passed": true
+      },
+      {
+        "actual": {
+          "failed": 15
+        },
+        "expected": {
+          "failed": 15
+        },
+        "name": "stanley-final failures retained",
+        "passed": true
+      },
+      {
+        "actual": "insufficient_evidence",
+        "expected": "insufficient_evidence",
+        "name": "stanley-final cannot recompute null numeric samples",
+        "passed": true
+      },
+      {
+        "actual": {
+          "succeeded": 12,
+          "timed_out": 3
+        },
+        "expected": {
+          "succeeded": 12,
+          "timed_out": 3
+        },
+        "name": "stanley-01 regression retained",
+        "passed": true
+      },
+      {
+        "actual": {
+          "succeeded": 12,
+          "timed_out": 3
+        },
+        "expected": {
+          "succeeded": 12,
+          "timed_out": 3
+        },
+        "name": "stanley-02 regression retained",
+        "passed": true
+      },
+      {
+        "actual": {
+          "succeeded": 15
+        },
+        "expected": {
+          "succeeded": 15
+        },
+        "name": "mpc-verified production outcomes",
+        "passed": true
+      },
+      {
+        "actual": {
+          "succeeded": 15
+        },
+        "expected": {
+          "succeeded": 15
+        },
+        "name": "stanley-verified production outcomes",
+        "passed": true
+      }
+    ],
+    "human_gold_review": "pending",
+    "passed": true,
+    "schema_version": "replay-check/v1",
+    "scope": "fixed historical engineering regression; no held-out generalization claim"
+  },
+  "human_review": "pending",
+  "model_calls": 0,
+  "new_simulation_runs": 0,
+  "python": "3.12.9",
+  "replay_sha256": "afb644361aef755e74f3842f6ee19385f0e2b642ecceec5173908a67dc362a3e",
+  "ruff": "passed",
+  "software": "EvidenceLab 0.1.0",
+  "tests": {
+    "failed": 0,
+    "passed": 37
+  }
+}

@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0d12">
+  <meta name="description" content="EvidenceLab 0.1.1 对一次真实 CARLA 超时诊断报告的交互式证据阅读器。">
+  <title>先看证据，再谈原因 · EvidenceLab 诊断报告</title>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="返回顶部">
+      <span class="brand-mark">E</span>
+      <span class="brand-copy">
+        <strong>EVIDENCE SYSTEMS LAB</strong>
+        <small>DIAGNOSTICS · 2026</small>
+      </span>
+    </a>
+    <div class="topbar-meta">
+      <span class="live-pip"></span>
+      <span>真实诊断报告</span>
+      <i></i>
+      <span>EvidenceLab 0.1.1</span>
+      <span class="chip-outline">离线可视化</span>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="kicker"><span>PROJECT 03</span> · EVIDENCE DIAGNOSIS / LANGGRAPH</p>
+        <h1>先看证据，<span>再谈原因。</span></h1>
+        <p class="lede">
+          EvidenceLab 是一个面向仿真实验的只读诊断助手：先校验证据包，再确定性重算指标、分析可比性，
+          然后把事实、假设、反证、未知和下一步实验分开。当前诊断是<strong>确定性规则基线</strong>，不把“流程完成”写成“根因确认”。
+        </p>
+        <div class="hero-tags">
+          <span>EvidenceLab 0.1.1</span><span>LangGraph</span><span>SQLite checkpoint</span><span>BM25</span><span>Python 3.12</span>
+        </div>
+      </div>
+      <aside class="run-card" aria-label="诊断任务状态">
+        <div class="run-card-glow"></div>
+        <p class="micro-label">DIAGNOSIS STATUS</p>
+        <p class="run-status"><span class="status-tick">✓</span> COMPLETED</p>
+        <dl>
+          <div><dt>任务</dt><dd>4905f9c05c3a…</dd></div>
+          <div><dt>输入运行</dt><dd>2 个独立证据包</dd></div>
+          <div><dt>诊断模式</dt><dd>deterministic_rules</dd></div>
+          <div><dt>真实模型调用</dt><dd>0</dd></div>
+          <div><dt>人工复核</dt><dd class="warn">PENDING</dd></div>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="panel claim-banner" aria-label="当前诊断结论">
+      <div class="claim-mark">!</div>
+      <div class="claim-copy">
+        <p class="micro-label">DIAGNOSTIC POSTURE · 当前诊断停在候选原因层</p>
+        <h2>“制动响应强于请求”只是未验证假设，根因尚未确认。</h2>
+        <p>有效样本未观察到求解周期超限，不能把超时归因于求解器性能；两条运行还存在多项配置和源码差异，不构成单变量因果对照。</p>
+      </div>
+      <div class="claim-tags">
+        <span class="claim-tag amber">根因：未确认</span>
+        <span class="claim-tag">causal_comparison = false</span>
+        <span class="claim-tag">human_review = pending</span>
+      </div>
+    </section>
+
+    <section class="metrics" aria-label="证据概览">
+      <article class="metric-card">
+        <div class="metric-head"><span>输入运行</span><em>runs</em></div>
+        <div class="metric-value"><strong>2</strong><span class="delta warn">1 timed_out · 1 succeeded</span></div>
+        <div class="metric-track"><span style="width:100%"></span></div>
+        <p>两条独立运行均保留生产终态与重算指标</p>
+      </article>
+      <article class="metric-card">
+        <div class="metric-head"><span>可追溯引用</span><em>citations</em></div>
+        <div class="metric-value"><strong>192</strong><span class="delta good">path + pointer</span></div>
+        <div class="metric-track"><span style="width:100%"></span></div>
+        <p>每条事实、假设和反证都绑定到原始包定位</p>
+      </article>
+      <article class="metric-card">
+        <div class="metric-head"><span>候选假设</span><em>hypotheses</em></div>
+        <div class="metric-value"><strong>2</strong><span class="delta warn">unverified</span></div>
+        <div class="metric-track"><span style="width:32%"></span></div>
+        <p>每条运行各一条候选方向，均等待实验区分</p>
+      </article>
+      <article class="metric-card">
+        <div class="metric-head"><span>真实模型调用</span><em>model_calls</em></div>
+        <div class="metric-value"><strong>0</strong><span class="delta good">rule baseline</span></div>
+        <div class="metric-track"><span style="width:4%"></span></div>
+        <p>当前结论可离线复现，不代表大模型诊断效果</p>
+      </article>
+    </section>
+
+    <ol class="pipeline" aria-label="EvidenceLab 诊断流程">
+      <li class="pipe-step"><span class="pipe-n">01 / VALIDATE</span><strong>证据包校验</strong><small>manifest · 路径 · 大小 · hash</small></li>
+      <li class="pipe-step"><span class="pipe-n">02 / SNAPSHOT</span><strong>只读快照</strong><small>输入不可变 · 重复身份保护</small></li>
+      <li class="pipe-step"><span class="pipe-n">03 / RECOMPUTE</span><strong>指标重算</strong><small>carla-metrics/v1 · 确定性工具</small></li>
+      <li class="pipe-step"><span class="pipe-n">04 / COMPARE</span><strong>可比性分析</strong><small>差异 · 缺失 · 因果边界</small></li>
+      <li class="pipe-step"><span class="pipe-n">05 / EXPLAIN</span><strong>分层诊断</strong><small>事实 / 假设 / 反证 / 未知</small></li>
+      <li class="pipe-step pending"><span class="pipe-n">06 / REVIEW</span><strong>人工复核</strong><small>pending · 报告不自动执行建议</small></li>
+    </ol>
+
+    <section class="panel workbench" aria-label="诊断报告证据工作台">
+      <nav class="tabbar" role="tablist" aria-label="诊断报告章节">
+        <button class="tab-btn is-active" id="tab-facts" role="tab" aria-selected="true" aria-controls="panel-facts" data-tab="facts" type="button">事实与指标 <span class="tab-count">2</span></button>
+        <button class="tab-btn" id="tab-hypotheses" role="tab" aria-selected="false" aria-controls="panel-hypotheses" data-tab="hypotheses" type="button">候选假设 <span class="tab-count">2</span></button>
+        <button class="tab-btn" id="tab-counter" role="tab" aria-selected="false" aria-controls="panel-counter" data-tab="counter" type="button">反证与未知 <span class="tab-count">2</span></button>
+        <button class="tab-btn" id="tab-experiments" role="tab" aria-selected="false" aria-controls="panel-experiments" data-tab="experiments" type="button">下一步实验 <span class="tab-zap">仅建议</span></button>
+        <button class="tab-btn" id="tab-citations" role="tab" aria-selected="false" aria-controls="panel-citations" data-tab="citations" type="button">引用索引 <span class="tab-count">192</span></button>
+      </nav>
+
+      <section class="tab-panel is-active" id="panel-facts" role="tabpanel" aria-labelledby="tab-facts">
+        <header class="tab-head">
+          <div>
+            <p class="micro-label">OBSERVED / RECOMPUTED</p>
+            <h2>两条运行：不同配置，不同终态</h2>
+            <p>生产终态与 EvidenceLab 重算指标分别保留；诊断流程只做只读分析，不覆盖生产项目的原始判定。</p>
+          </div>
+          <span class="proof-chip">2 unique runs · 0 duplicates</span>
+        </header>
+        <div class="run-grid" id="runGrid"></div>
+        <div class="section-label"><h3>重算指标对照</h3><span>carla-metrics/v1 · 单位与窗口均来自报告</span></div>
+        <div class="table-wrap">
+          <table class="data-table" aria-label="两条运行的确定性重算指标">
+            <thead><tr><th>指标</th><th>运行 A · timed_out</th><th>运行 B · succeeded</th><th>观测</th></tr></thead>
+            <tbody id="metricsBody"></tbody>
+          </table>
+        </div>
+        <p class="data-note">
+          <b>制动响应不是同帧控制误差。</b> <code>request</code> 是命令加速度，<code>response</code> 是下一采样区间平均减速度；
+          两条运行的采样对数分别为 59 与 3，且配置、路线与源码身份并不完全一致。这些数字只能作为线索，不能单独证明因果。
+        </p>
+        <div class="tab-foot"><span>来源：诊断报告 facts / comparison</span><span class="dotsep">·</span><span>重算工具：carla-metrics/v1</span><span class="dotsep">·</span><span>引用：192</span></div>
+      </section>
+
+      <section class="tab-panel" id="panel-hypotheses" role="tabpanel" aria-labelledby="tab-hypotheses" hidden>
+        <header class="tab-head">
+          <div>
+            <p class="micro-label">HYPOTHESES · 允许被证伪的候选方向</p>
+            <h2>只提出候选原因，不冒充结论</h2>
+            <p>EvidenceLab 将观察到的制动响应差异标记为待验证假设；需要用控制变量实验区分执行映射、车辆动态和数据问题。</p>
+          </div>
+          <span class="proof-chip">state = unverified</span>
+        </header>
+        <div class="hyp-grid" id="hypGrid"></div>
+        <p class="evidence-tip">
+          假设与事实分开：这里是“观测到下一采样区间制动响应强于请求，需验证执行映射／车辆动态失配”，不是“已确认制动标定错误”。
+        </p>
+        <div class="tab-foot"><span>来源：诊断报告 hypotheses</span><span class="dotsep">·</span><span>状态：unverified</span><span class="dotsep">·</span><span>人工复核：pending</span></div>
+      </section>
+
+      <section class="tab-panel" id="panel-counter" role="tabpanel" aria-labelledby="tab-counter" hidden>
+        <header class="tab-head">
+          <div>
+            <p class="micro-label">COUNTEREVIDENCE / UNKNOWNS</p>
+            <h2>哪些解释被削弱，哪些问题仍然未知</h2>
+            <p>反证不是“证明另一个原因”，而是限制不能成立的推断；未知项则决定结论能走多远。</p>
+          </div>
+          <span class="proof-chip">causal comparison = false</span>
+        </header>
+        <div class="split-grid">
+          <div>
+            <div class="section-label"><h3>反证 · 不能据此走的结论</h3><span>2 条 · 来自有效样本重算</span></div>
+            <div class="stack" id="counterList"></div>
+            <div class="section-label" style="margin-top:18px"><h3>未知 · 缺失与不可比</h3><span>5 条 unknown 记录</span></div>
+            <div class="stack" id="unknownList"></div>
+          </div>
+          <div>
+            <div class="section-label"><h3>影响可比性的差异</h3><span>10 项差异 · 非单变量对照</span></div>
+            <div class="table-wrap">
+              <table class="data-table diff-table" aria-label="两条运行之间的差异字段">
+                <thead><tr><th>字段</th><th>运行 A</th><th>运行 B</th></tr></thead>
+                <tbody id="diffBody"></tbody>
+              </table>
+            </div>
+            <div class="tab-foot"><span>来源：diagnostic report unknowns / comparison</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="panel-experiments" role="tabpanel" aria-labelledby="tab-experiments" hidden>
+        <header class="tab-head">
+          <div>
+            <p class="micro-label">NEXT EXPERIMENT · 只给建议，不自动执行</p>
+            <h2>下一步：把“强于请求”变成可区分的实验</h2>
+            <p>建议只进入人工审查；实际实验仍应由生产项目既有的受保护入口执行，并保留每次运行身份、失败与误差分布。</p>
+          </div>
+          <span class="proof-chip">人工审查 · 不自动下发</span>
+        </header>
+        <div id="experimentArea"></div>
+        <div class="tab-foot"><span>来源：诊断报告 next_experiments</span><span class="dotsep">·</span><span>建议绑定两条运行</span><span class="dotsep">·</span><span>不修改生产参数</span></div>
+      </section>
+
+      <section class="tab-panel" id="panel-citations" role="tabpanel" aria-labelledby="tab-citations" hidden>
+        <header class="tab-head">
+          <div>
+            <p class="micro-label">TRACEABILITY · 每个判断都能回到原始证据</p>
+            <h2>192 条引用索引</h2>
+            <p>点击任意编号查看它来自哪个运行、哪个输入文件，以及 JSON Pointer 定位；此页展示报告中的引用元数据，不重新读取原始证据包。</p>
+          </div>
+          <span class="proof-chip">path · json_pointer · sha256</span>
+        </header>
+        <div class="citation-layout">
+          <div>
+            <div class="cite-filters" id="citationFilters"></div>
+            <div class="citation-grid" id="citationGrid" role="listbox" aria-label="证据引用索引"></div>
+            <p class="data-note">颜色边线标识来源运行：<span style="color:#f4c666">运行 A / timed_out</span>，<span style="color:#4fe0ae">运行 B / succeeded</span>。ID 对应报告中的 citation_ids。</p>
+          </div>
+          <aside class="inspector" id="citationInspector" aria-live="polite">
+            <p class="micro-label" style="margin-bottom:6px">CITATION INSPECTOR</p>
+            <h3 id="citeTitle">引用 #0</h3>
+            <div class="field"><span>来源运行</span><span class="run-pill" id="citeRun">–</span></div>
+            <div class="field"><span>输入文件 path</span><code id="citePath">–</code></div>
+            <div class="field"><span>JSON Pointer</span><code class="pointer" id="citePointer">–</code></div>
+            <div class="field"><span>文件 SHA-256</span><code class="hash" id="citeSha">–</code></div>
+            <div class="field"><span>清单 SHA-256</span><code class="hash" id="citeManifest">–</code></div>
+          </aside>
+        </div>
+        <div class="tab-foot"><span>引用总数：192</span><span class="dotsep">·</span><span>运行 A：0–179</span><span class="dotsep">·</span><span>运行 B：180–191</span></div>
+      </section>
+    </section>
+
+    <section class="compare-grid">
+      <article class="panel">
+        <header class="panel-head">
+          <div>
+            <p class="micro-label">EVIDENCE FIRST, CONCLUSION LATER</p>
+            <h2>为什么不直接说“求解器太慢”？</h2>
+          </div>
+          <span class="proof-chip">事实 ≠ 假设 ≠ 结论</span>
+        </header>
+        <div class="outcome-grid" style="padding-top:13px">
+          <div class="outcome-card">
+            <div class="oc-label"><span>事实</span><em>可重算</em></div>
+            <div class="oc-code">solve_deadline_misses = 0</div>
+            <p>两条运行的有效样本里都没有观察到求解周期超限。</p>
+          </div>
+          <div class="outcome-card stop">
+            <div class="oc-label"><span>假设</span><em>未验证</em></div>
+            <div class="oc-code">brake response 强于 request</div>
+            <p>只能提示进一步验证执行映射／车辆动态，不能跳过对照实验。</p>
+          </div>
+          <div class="outcome-card blocked">
+            <div class="oc-label"><span>不可比</span><em>注意分母</em></div>
+            <div class="oc-code">causal_comparison = false</div>
+            <p>配置 SHA、brake_gain、路线信息与执行源码摘要均存在差异。</p>
+          </div>
+          <div class="outcome-card cancel">
+            <div class="oc-label"><span>未知</span><em>仍需补齐</em></div>
+            <div class="oc-code">final_state_or_reference_missing</div>
+            <p>两条运行均存在缺失项；报告保留未知，不把未知折算成通过。</p>
+          </div>
+        </div>
+        <p class="outcome-note"><b>人工复核：</b>当前报告为规则基线，真实模型调用为 0，检索案例为 0；结论需由人工审查后再决定下一步。</p>
+      </article>
+
+      <article class="panel insight-panel">
+        <p class="micro-label">WHY IT MATTERS</p>
+        <h2>可审计，比“会下结论”更重要。</h2>
+        <p>
+          EvidenceLab 将输入校验、只读快照、指标重算、LangGraph 工作流与 SQLite checkpoint 串成可恢复流程；
+          报告中的每条事实与假设都带引用，证据不足时保留 <code>insufficient_evidence</code> 与人工复核。
+        </p>
+        <div class="insight-stats">
+          <div><strong>177</strong><span>历史运行只读回放 · 19 项固定断言</span></div>
+          <div><strong>0</strong><span>自动控制 / 自动改参 / 自动关闭 KIL</span></div>
+        </div>
+        <p class="caution">
+          <b>边界说明：</b>当前诊断是规则基线，尚未验证真实大模型收益；BM25 仅检索经人工审核的跨族同模型案例，默认语料为空。本页是报告可视化，不重新运行诊断。
+        </p>
+      </article>
+    </section>
+
+    <section class="strip">
+      <div class="strip-item"><span>192</span><small>可定位证据引用</small></div>
+      <div class="strip-item"><span>2 / 2</span><small>事实与事实外候选分层保留</small></div>
+      <div class="strip-item"><span>10</span><small>影响因果判断的差异字段</small></div>
+      <div class="strip-item"><span>0</span><small>真实模型调用 · 未虚报模型效果</small></div>
+    </section>
+
+    <footer>
+      <div>
+        <strong>DATA SOURCE</strong>
+        <span>EvidenceLab 0.1.1 真实报告 · task <code id="taskHash">4905f9c0…</code> · diagnosis-report/v1</span>
+      </div>
+      <p>
+        本页面是既有诊断报告的可视化阅读器，不重新运行模型或工具，不自动修改参数，不执行报告中的下一步建议。EvidenceLab 是只读的仿真实验诊断项目；生产项目保留独立源码、环境、终态和问题状态。
+      </p>
+      <p class="footer-note">状态口径：completed 只表示诊断流程完成；human_review=pending，根因未确认。规则基线，无真实模型调用；BM25 检索案例数 0。</p>
+    </footer>
+  </main>
+
+  <script src="data/report-data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
